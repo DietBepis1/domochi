@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# First-time (or after-pull) setup of the Docker development environment.
+# Idempotent: safe to re-run.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== Building dev image =="
+docker compose build
+
+echo "== Starting Postgres =="
+docker compose up -d --wait db
+
+echo "== Installing gems and npm packages =="
+docker compose run --rm --no-deps web bash -c "bundle check || bundle install"
+docker compose run --rm --no-deps web npm ci
+
+echo "== Preparing databases =="
+docker compose run --rm web bin/rails db:prepare
+docker compose run --rm -e RAILS_ENV=test web bin/rails db:prepare
+
+echo
+echo "Done. Start the app with:  docker compose up"
+echo "Then open http://localhost:3000"

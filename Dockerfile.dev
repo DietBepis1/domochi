@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1
+# Development image: Ruby + Node. Production uses ./Dockerfile instead.
+#
+# File ownership on the bind-mounted source tree:
+#   - Docker Desktop (Linux/macOS/Windows): run as root (the default). Desktop maps
+#     container root to your host user, so new files are owned by you.
+#   - Native Docker Engine on Linux: set DEV_UID/DEV_GID in .env to your `id -u`/`id -g`
+#     so the container runs as you. Shared dirs below are world-writable for that reason.
+
+ARG RUBY_VERSION=4.0.10
+ARG NODE_VERSION=26
+
+FROM node:${NODE_VERSION}-slim AS node
+
+FROM ruby:${RUBY_VERSION}-slim
+
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+      build-essential git curl libpq-dev libyaml-dev pkg-config postgresql-client \
+      libjemalloc2 libvips && \
+    rm -rf /var/lib/apt/lists/*
+
+# Node + npm from the official image
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
+    ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+
+# Writable by any UID (named volumes are initialised from these)
+RUN mkdir -p /app/node_modules /usr/local/bundle /home/dev && \
+    chmod 1777 /app/node_modules /usr/local/bundle /home/dev && \
+    git config --system --add safe.directory /app
+
+ENV BUNDLE_PATH=/usr/local/bundle \
+    BUNDLE_JOBS=4 \
+    HOME=/home/dev \
+    LANG=C.UTF-8
+
+WORKDIR /app
+
+EXPOSE 3000 3036
+CMD ["bin/rails", "server", "-b", "0.0.0.0"]

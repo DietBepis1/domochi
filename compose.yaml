@@ -1,0 +1,71 @@
+# Development environment. Start everything with `docker compose up`
+# (or `bin/docker-setup` the first time). See README.md.
+
+name: domochi
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile.dev
+  image: domochi-dev
+  # 0:0 suits Docker Desktop; on native Docker Engine set DEV_UID/DEV_GID in .env
+  user: "${DEV_UID:-0}:${DEV_GID:-0}"
+  volumes:
+    - .:/app
+    - bundle:/usr/local/bundle
+    - node_modules:/app/node_modules
+  environment: &app_env
+    DB_HOST: db
+    DB_USER: postgres
+    DB_PASSWORD: postgres
+    VITE_RUBY_HOST: vite
+    HISTFILE: /app/tmp/.bash_history
+  tty: true
+  stdin_open: true
+
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  web:
+    <<: *app
+    command: bash -c "rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0 -p 3000"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  vite:
+    <<: *app
+    command: bin/vite dev
+    environment:
+      <<: *app_env
+      VITE_RUBY_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:3036:3036"
+
+  jobs:
+    <<: *app
+    command: bin/jobs
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: [jobs]
+
+volumes:
+  pgdata:
+  bundle:
+  node_modules:

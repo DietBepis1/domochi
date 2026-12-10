@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Run a command in the web container: `exec` into it if the stack is up,
+# otherwise start a one-off container.
+#
+#   bin/docker-run bin/rails console
+#   bin/docker-run bundle exec rspec
+#   bin/docker-run npm test
+#   bin/docker-run bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+[ $# -eq 0 ] && set -- bash
+
+tty_flag=()
+[ -t 0 ] && [ -t 1 ] || tty_flag=(-T)
+
+if [ -n "$(docker compose ps --status running -q web 2>/dev/null)" ]; then
+  exec docker compose exec "${tty_flag[@]}" web "$@"
+else
+  exec docker compose run --rm "${tty_flag[@]}" web "$@"
+fi
