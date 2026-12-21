@@ -51,12 +51,15 @@ otherwise a one-off container. With no arguments it opens a shell.
 bin/docker-run bin/rails console
 bin/docker-run bin/rails generate model Widget name:string
 bin/docker-run bin/rails db:migrate
+bin/docker-run bin/rails db:reset
 bin/docker-run bundle exec rspec          # Ruby tests
 bin/docker-run npm test                   # React component tests
 bin/docker-run bin/ci                     # everything CI runs: lint, security, types, tests
 bin/docker-run bundle add some_gem
 bin/docker-run npm add some-package
 ```
+
+Use the `run` symlink to shorten the above commands, for example: `./run bin/rails console`
 
 ## Project layout
 

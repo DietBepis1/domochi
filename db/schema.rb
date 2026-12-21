@@ -10,9 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_023936) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_011426) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "organizations", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "properties", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.string "address_line_1", null: false
+    t.string "address_line_2", null: false
+    t.string "city", null: false
+    t.string "region", null: false
+    t.string "country", null: false
+    t.string "postal_code", null: false
+    t.json "data", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_properties_on_organization_id"
+  end
 
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -23,6 +43,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_023936) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "tasks", force: :cascade do |t|
+    t.bigint "property_id", null: false
+    t.string "type", null: false
+    t.string "details", null: false
+    t.datetime "completed_on", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["property_id"], name: "index_tasks_on_property_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
@@ -31,5 +61,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_023936) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "properties", "organizations"
   add_foreign_key "sessions", "users"
+  add_foreign_key "tasks", "properties"
 end
