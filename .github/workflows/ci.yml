@@ -74,6 +74,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
+      # ruby-vips loads libvips when Rails boots, so every bin/rails command needs it
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libvips
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
