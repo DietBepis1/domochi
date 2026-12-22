@@ -38,5 +38,13 @@ module Domochi
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Connect to the database when a console starts. Connections are lazy, and until one
+    # exists, inspecting a model prints "call 'User.load_schema'" instead of its columns.
+    console do
+      ActiveRecord::Base.connection_pool.with_connection(&:verify!)
+    rescue ActiveRecord::ActiveRecordError => e
+      warn "Console started without a database connection: #{e.message.lines.first.strip}"
+    end
   end
 end

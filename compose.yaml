@@ -8,6 +8,8 @@ x-app: &app
     context: .
     dockerfile: Dockerfile.dev
   image: domochi-dev
+  # Built locally, never pulled (avoids "pull access denied" when the image is missing)
+  pull_policy: build
   # 0:0 suits Docker Desktop; on native Docker Engine set DEV_UID/DEV_GID in .env
   user: "${DEV_UID:-0}:${DEV_GID:-0}"
   volumes:
