@@ -5,9 +5,9 @@ class CreateTasks < ActiveRecord::Migration[8.1]
 
       # This will be a Rails enum, as that seems the easiest to change later on
       # if I want to make types per org or somehow editable.
-      t.string :type, null: false
+      t.string :kind, null: false
       t.string :details, null: false
-      t.timestamp :completed_on
+      t.timestamp :completed_at
 
       t.timestamps
     end
