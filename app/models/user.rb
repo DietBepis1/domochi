@@ -9,4 +9,10 @@ class User < ApplicationRecord
   validates :email_address, presence: true, uniqueness: true,
     format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :password, length: { minimum: 8 }, allow_nil: true
+
+  enum :role, {
+    admin: "admin",
+    manager: "manager",
+    tenant: "tenant"
+  }
 end
