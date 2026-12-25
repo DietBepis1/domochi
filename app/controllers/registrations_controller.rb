@@ -10,11 +10,10 @@ class RegistrationsController < InertiaController
     # If a user is signing up as an admin, we want to create an org and associate their account
     # to that org. Otherwise, we just create a user with the tenant role. That user
     # becomes an Org admin.
-
     user = User.new(user_signup_params)
 
     case business_signup_params.to_h
-    in { role_kind: 'admin', organization: { name: String } => org_params }
+    in { role_kind: "admin", organization: { name: String } => org_params }
       user.role = :admin
       user.organization = Organization.new(org_params)
     else
@@ -36,7 +35,7 @@ class RegistrationsController < InertiaController
       :middle_name,
       :last_name,
       :phone_number,
-      :email_address,     
+      :email_address,
       :password,
       :password_confirmation,
     )
@@ -55,9 +54,5 @@ class RegistrationsController < InertiaController
         :postal_code
       ]
     )
-  end
-
-  def new_admin_signup?
-    registration_params[:role_kind] == "admin"
   end
 end
