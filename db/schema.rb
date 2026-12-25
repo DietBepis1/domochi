@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_162123) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -112,7 +112,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_162123) do
     t.bigint "property_id", null: false
     t.string "kind", null: false
     t.string "details", null: false
-    t.datetime "completed_at", precision: nil
+    t.datetime "completed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["property_id"], name: "index_tasks_on_property_id"
