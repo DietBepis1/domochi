@@ -66,3 +66,5 @@ end
 gem "inertia_rails", "~> 3.24"
 
 gem "vite_rails", "~> 3.11"
+
+gem "json_schemer", "~> 2.5"

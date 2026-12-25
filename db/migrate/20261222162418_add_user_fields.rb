@@ -8,6 +8,6 @@ class AddUserFields < ActiveRecord::Migration[8.1]
       t.string :role, null: false
     end
 
-    add_check_constraint :users "role IN ('admin', 'manager', 'tenant')", name: "users_role_check"
+    add_check_constraint :users, "role IN ('admin', 'manager', 'tenant')", name: "users_role_check"
   end
 end

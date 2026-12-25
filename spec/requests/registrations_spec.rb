@@ -9,7 +9,17 @@ RSpec.describe "Registrations", type: :request do
   end
 
   describe "POST /registration" do
-    let(:params) { { email_address: "new@example.com", password: "password123", password_confirmation: "password123" } }
+    let(:params) do
+     { 
+      email_address: "new@example.com",
+      first_name: 'Bandit',
+      last_name: 'Piludu',
+      phone_number: nil,
+      role: 'tenant',
+      password: "password123",
+      password_confirmation: "password123"
+    } 
+    end
 
     it "creates a user and signs them in" do
       expect { post registration_path, params: params }.to change(User, :count).by(1)

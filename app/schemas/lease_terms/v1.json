@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lease_terms/v1",
+  "title": "Lease terms, version 1",
+  "description": "Every lease term except start_date and end_date, which are columns on lease_term_versions. Money is in minor units (cents) of `currency`. Once published, a key's path and meaning never change: later versions only add keys.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["currency", "rent_cents", "rent_due_day", "deposit_cents"],
+  "properties": {
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "ISO 4217 code" },
+    "rent_cents": { "type": "integer", "minimum": 0 },
+    "rent_due_day": { "type": "integer", "minimum": 1, "maximum": 31 },
+    "deposit_cents": { "type": "integer", "minimum": 0 },
+    "deposit_refundable": { "type": "boolean" },
+    "late_fee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount_cents"],
+      "properties": {
+        "amount_cents": { "type": "integer", "minimum": 0 },
+        "grace_days": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "pets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed"],
+      "properties": {
+        "allowed": { "type": "boolean" },
+        "max": { "type": "integer", "minimum": 0 },
+        "deposit_cents": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "utilities_included": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "custom": {
+      "type": "object",
+      "description": "Organization-specific terms not covered above."
+    }
+  }
+}
