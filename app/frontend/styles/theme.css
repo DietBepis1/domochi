@@ -1,0 +1,62 @@
+/* Project color palette, font styling, etc. */
+@theme {
+  --color-shadow-grey-50: #f0eff6;
+  --color-shadow-grey-100: #e1deed;
+  --color-shadow-grey-200: #c3beda;
+  --color-shadow-grey-300: #a59dc8;
+  --color-shadow-grey-400: #877cb6;
+  --color-shadow-grey-500: #695ca3;
+  --color-shadow-grey-600: #544983;
+  --color-shadow-grey-700: #3f3762;
+  --color-shadow-grey-800: #2a2541;
+  --color-shadow-grey-900: #151221;
+  --color-shadow-grey-950: #0f0d17;
+
+  --color-violet-twilight-50: #efedf8;
+  --color-violet-twilight-100: #dfdaf1;
+  --color-violet-twilight-200: #c0b5e3;
+  --color-violet-twilight-300: #a090d5;
+  --color-violet-twilight-400: #816bc7;
+  --color-violet-twilight-500: #6146b9;
+  --color-violet-twilight-600: #4e3894;
+  --color-violet-twilight-700: #3a2a6f;
+  --color-violet-twilight-800: #271c4a;
+  --color-violet-twilight-900: #130e25;
+  --color-violet-twilight-950: #0e0a1a;
+
+  --color-celadon-50: #eef6f0;
+  --color-celadon-100: #deede0;
+  --color-celadon-200: #bddbc2;
+  --color-celadon-300: #9cc9a3;
+  --color-celadon-400: #7ab885;
+  --color-celadon-500: #59a666;
+  --color-celadon-600: #478552;
+  --color-celadon-700: #36633d;
+  --color-celadon-800: #244229;
+  --color-celadon-900: #122114;
+  --color-celadon-950: #0c170e;
+
+  --color-linen-50: #f8f3ec;
+  --color-linen-100: #f1e7da;
+  --color-linen-200: #e3d0b5;
+  --color-linen-300: #d6b88f;
+  --color-linen-400: #c8a16a;
+  --color-linen-500: #ba8945;
+  --color-linen-600: #956e37;
+  --color-linen-700: #705229;
+  --color-linen-800: #4a371c;
+  --color-linen-900: #251b0e;
+  --color-linen-950: #1a130a;
+
+  --color-dusty-taupe-50: #f4f2f0;
+  --color-dusty-taupe-100: #eae4e1;
+  --color-dusty-taupe-200: #d5cac3;
+  --color-dusty-taupe-300: #c0afa5;
+  --color-dusty-taupe-400: #aa9488;
+  --color-dusty-taupe-500: #957a6a;
+  --color-dusty-taupe-600: #776155;
+  --color-dusty-taupe-700: #5a493f;
+  --color-dusty-taupe-800: #3c312a;
+  --color-dusty-taupe-900: #1e1815;
+  --color-dusty-taupe-950: #15110f;
+}
